@@ -2,7 +2,7 @@
 - 2026-12-18: Registered interest, chose ShipLog from 20 candidates.
 - Stack: Convex (realtime ships table) + Sentry (error capture partner).
 - Built static UI + Convex schema/mutations; local fallback works offline.
-- Next: deploy Convex, live URL, submit Week1 before 2026-12-21 15:59 CST.
+- Live: https://hidden-viper-994.convex.site/ (deployed 2026-12-19 00:09 CST, /health 200 ok:true, root 200). Next: submit Week1 before 2026-12-21 15:59 CST (form needs Convex login; claim temp project before 2026-12-21 16:01 CST).
 - 2026-12-18 (agent-mode route): Project made deployable — package.json (convex ^1.0.0, installed 1.52.0), convex/schema.ts `ships` table (title/detail/at/likes, by_at index), convex/ships.ts list/add/like with validation (public remove deleted in audit A18), convex/http.ts serves the app at the .convex.site root + /health, app/index.html rewritten to talk to Convex for real (ConvexClient realtime subscription via esm.sh, HTTP /api/query|mutation polling fallback; localStorage removed as data store). Sentry browser SDK wired: initializes only if a real DSN is injected via window.SENTRY_DSN; DSN still pending (no fake DSN), UI badge says so honestly.
 - 2026-12-18: Anonymous agent registration attempt (POST auth.convex.dev/agent/identity) timed out after 270s with 0 bytes while npm install was saturating the slow egress proxy; the approval for that action also timed out unanswered, so it was NOT retried. No live URL yet, no deployment provisioned, no token/deploy key created. Next step needs user approval to retry registration, then provision -> deploy key -> `npx convex deploy` -> verify *.convex.site 200 + read/write. Temporary project would expire 5 days after provisioning unless claimed (claim needs a working Convex account; +86 SMS issue still open). Cost so far: $0 USD.
 - 2026-12-18: Local anonymous backend (`npx convex dev --once`) also failed fetching backend version through egress; no local proof yet. Cloud route is still the way once registration retry is approved.
@@ -10,3 +10,5 @@
 - 2026-12-18 16:00 CST: User approved temp deploy; anonymous agent registered OK, egress then died during provision; retry loop + 30m guardian cron in place, pipeline script ready. Awaiting egress window.
 
 - 2026-12-18 evening: deployment hidden-viper-994 provisioned; deploy attempts 401->403 (key scopes expanded, untested); egress dead window, guardian retrying. Offline official-toolchain check: `npx tsc --noEmit -p convex/tsconfig.json` PASS with convex/_generated committed, `npm run check` PASS. Not live yet, no GitHub push yet (egress), submit form login-blocked (+86 SMS).
+
+- 2026-12-19 00:09 CST: DEPLOYED LIVE via guardian retry (egress window): convex deploy succeeded, health/root both 200 verified twice. Public GitHub repo pushed. Guardian cron removed. Remaining: Sentry DSN injection, logged-in submit form, claim before expiry.
