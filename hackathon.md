@@ -11,4 +11,4 @@
 
 - 2026-12-18 evening: deployment hidden-viper-994 provisioned; deploy attempts 401->403 (key scopes expanded, untested); egress dead window, guardian retrying. Offline official-toolchain check: `npx tsc --noEmit -p convex/tsconfig.json` PASS with convex/_generated committed, `npm run check` PASS. Not live yet, no GitHub push yet (egress), submit form login-blocked (+86 SMS).
 
-- 2026-12-19 00:09 CST: DEPLOYED LIVE via guardian retry (egress window): convex deploy succeeded, health/root both 200 verified twice. Public GitHub repo pushed. Guardian cron removed. Remaining: Sentry DSN injection, logged-in submit form, claim before expiry.
+- 2026-12-19 00:09 CST: DEPLOYED LIVE via guardian retry (egress window): convex deploy succeeded, health/root both 200 verified twice. Public GitHub repo created, code push pending egress (git push + API push both proxy-killed); guardian retained until push verified. Remaining: Sentry DSN injection, logged-in submit form, claim before expiry.
