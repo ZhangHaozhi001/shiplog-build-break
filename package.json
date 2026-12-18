@@ -1,0 +1,18 @@
+{
+  "name": "shiplog-build-break",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ShipLog \u2014 realtime build journal on Convex with Sentry error capture (Build Break Week 1)",
+  "scripts": {
+    "dev": "convex dev",
+    "deploy": "convex deploy",
+    "codegen": "convex codegen"
+  },
+  "dependencies": {
+    "convex": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

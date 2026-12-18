@@ -1,0 +1,9 @@
+# hackathon.md — ShipLog build log
+- 2026-12-18: Registered interest, chose ShipLog from 20 candidates.
+- Stack: Convex (realtime ships table) + Sentry (error capture partner).
+- Built static UI + Convex schema/mutations; local fallback works offline.
+- Next: deploy Convex, live URL, submit Week1 before 2026-12-21 15:59 CST.
+- 2026-12-18 (agent-mode route): Project made deployable — package.json (convex ^1.0.0, installed 1.52.0), convex/schema.ts `ships` table (title/detail/at/likes, by_at index), convex/ships.ts list/add/like/remove with validation, convex/http.ts serves the app at the .convex.site root + /health, app/index.html rewritten to talk to Convex for real (ConvexClient realtime subscription via esm.sh, HTTP /api/query|mutation polling fallback; localStorage removed as data store). Sentry browser SDK wired: initializes only if a real DSN is injected via window.SENTRY_DSN; DSN still pending (no fake DSN), UI badge says so honestly.
+- 2026-12-18: Anonymous agent registration attempt (POST auth.convex.dev/agent/identity) timed out after 270s with 0 bytes while npm install was saturating the slow egress proxy; the approval for that action also timed out unanswered, so it was NOT retried. No live URL yet, no deployment provisioned, no token/deploy key created. Next step needs user approval to retry registration, then provision -> deploy key -> `npx convex deploy` -> verify *.convex.site 200 + read/write. Temporary project would expire 5 days after provisioning unless claimed (claim needs a working Convex account; +86 SMS issue still open). Cost so far: $0 USD.
+- 2026-12-18: Local anonymous backend (`npx convex dev --once`) also failed fetching backend version through egress; no local proof yet. Cloud route is still the way once registration retry is approved.
+- 2026-12-18 15:09 CST: Path1 retry prepared (hidden/provision.py); registration POST timed out on slow egress, approval card timed out unanswered, not retried. Awaiting approval.
