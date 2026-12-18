@@ -26,13 +26,7 @@ export const like = mutation({
   handler: async (ctx, a) => {
     const doc = await ctx.db.get(a.id);
     if (!doc) throw new Error("Ship not found");
-    await ctx.db.patch(a.id, { likes: (doc.likes ?? 0) + 1 });
+    await ctx.db.patch(a.id, { likes: Math.min((doc.likes ?? 0) + 1, 1000000) });
   },
 });
 
-export const remove = mutation({
-  args: { id: v.id("ships") },
-  handler: async (ctx, a) => {
-    await ctx.db.delete(a.id);
-  },
-});

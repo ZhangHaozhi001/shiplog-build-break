@@ -19,7 +19,7 @@ footer{color:#8b96bd;font-size:.85rem;margin-top:2rem;line-height:1.6}a{color:#9
 <h1>🚀 ShipLog</h1>
 <p class="sub">A realtime build journal for Build Break: log what you shipped today, watch the feed update live for everyone. Backend on <b>Convex</b> (realtime <code>ships</code> table, queries + mutations), errors captured with <b>Sentry</b>.</p>
 <div><span class="badge" id="conn">Convex: connecting…</span><span class="badge warn" id="sentryBadge">Sentry: DSN pending injection</span></div>
-<div class="stats"><div class="stat"><b id="total">–</b><span class="small">ships logged</span></div><div class="stat"><b id="today">–</b><span class="small">shipped today</span></div></div>
+<div class="stats"><div class="stat"><b id="total">–</b><span class="small">ships shown (latest 50)</span></div><div class="stat"><b id="today">–</b><span class="small">shipped today</span></div></div>
 <div id="err"></div>
 <input id="t" maxlength="140" placeholder="What did you ship today? (required)">
 <textarea id="d" maxlength="2000" rows="3" placeholder="Details, links, what broke, what you learned…"></textarea>
@@ -51,8 +51,7 @@ window.CONVEX_URL = window.CONVEX_URL || "__CONVEX_URL__";
     $("total").textContent=items.length;
     const day=new Date().toDateString();
     $("today").textContent=items.filter(x=>new Date(x.at).toDateString()===day).length;
-    $("feed").innerHTML=list.map(x=>`<div class="card"><div class="row"><b>${esc(x.title)}</b><span class="small">${esc(new Date(x.at).toLocaleString())}</span></div>${x.detail?`<p>${esc(x.detail)}</p>`:""}<div class="row"><button class="mini" data-like="${esc(x._id)}">♥ ${x.likes||0}</button><button class="mini danger" data-del="${esc(x._id)}">Delete</button></div></div>`).join("")||'<p class="small">No ships yet — log the first one above.</p>';
-    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>mutate("ships:remove",{id:b.dataset.del}));
+    $("feed").innerHTML=list.map(x=>`<div class="card"><div class="row"><b>${esc(x.title)}</b><span class="small">${esc(new Date(x.at).toLocaleString())}</span></div>${x.detail?`<p>${esc(x.detail)}</p>`:""}<div class="row"><button class="mini" data-like="${esc(x._id)}">♥ ${x.likes||0}</button></div></div>`).join("")||'<p class="small">No ships yet — log the first one above.</p>';
     document.querySelectorAll("[data-like]").forEach(b=>b.onclick=()=>mutate("ships:like",{id:b.dataset.like}));
   }
   async function httpCall(kind,path,args){
@@ -67,7 +66,8 @@ window.CONVEX_URL = window.CONVEX_URL || "__CONVEX_URL__";
     try{
       if(client&&anyApi){const [m,f]=path.split(":");await client.mutation(anyApi[m][f],args);}
       else{await httpCall("mutation",path,args);await poll();}
-    }catch(e){showErr(e)}
+      return true;
+    }catch(e){showErr(e);return false}
   }
   async function poll(){
     try{items=await httpCall("query","ships:list",{});render();
@@ -77,21 +77,24 @@ window.CONVEX_URL = window.CONVEX_URL || "__CONVEX_URL__";
   $("addBtn").onclick=async()=>{
     const title=$("t").value.trim();if(!title){showErr(new Error("Title is required"));return}
     $("addBtn").disabled=true;
-    await mutate("ships:add",{title,detail:$("d").value.trim()});
-    $("t").value=$("d").value="";$("addBtn").disabled=false;
+    const ok=await mutate("ships:add",{title,detail:$("d").value.trim()});
+    if(ok)$("t").value=$("d").value="";$("addBtn").disabled=false;
   };
   $("q").oninput=render;
   // Sentry: only initialize with a real injected DSN — never fake one.
   if(window.SENTRY_DSN){
     const s=document.createElement("script");
     s.src="https://browser.sentry-cdn.com/8.55.0/bundle.min.js";s.crossOrigin="anonymous";
-    s.onload=()=>{try{window.Sentry.init({dsn:window.SENTRY_DSN,tracesSampleRate:1.0});
+    s.onload=()=>{try{window.Sentry.init({dsn:window.SENTRY_DSN,tracesSampleRate:0.2});
       $("sentryBadge").textContent="Sentry: active";$("sentryBadge").className="badge ok";}catch(e){showErr(e)}};
     s.onerror=()=>showErr(new Error("Sentry SDK failed to load"));
     document.head.appendChild(s);
   } else { console.info("[ShipLog] Sentry DSN pending injection — SDK wired, not initialized, no fake DSN."); }
   if(!URL_){$("conn").textContent="Convex: URL not configured";showErr(new Error("No Convex deployment URL configured"));return}
   // Realtime via ConvexClient (websocket subscription); HTTP polling fallback.
+  let pollTimer=null;
+  function startPolling(){if(pollTimer)return;poll();pollTimer=setInterval(poll,3000);}
+  setTimeout(()=>{if(!$("conn").classList.contains("ok"))startPolling();},8000);
   (async()=>{
     try{
       const mod=await import("https://esm.sh/convex@1/browser");
@@ -99,8 +102,8 @@ window.CONVEX_URL = window.CONVEX_URL || "__CONVEX_URL__";
       anyApi=srv.anyApi; client=new mod.ConvexClient(URL_);
       client.onUpdate(anyApi.ships.list,{},v=>{items=v;render();
         $("conn").textContent="Convex: realtime · "+URL_.replace("https://","");$("conn").className="badge ok";clearErr();},
-        e=>{console.warn("realtime failed, polling",e);client=null;poll();setInterval(poll,3000);});
-    }catch(e){console.warn("ConvexClient unavailable, polling fallback",e);poll();setInterval(poll,3000);}
+        e=>{console.warn("realtime failed, polling",e);client=null;startPolling();});
+    }catch(e){console.warn("ConvexClient unavailable, polling fallback",e);startPolling();}
   })();
 })();
 </script></body></html>
