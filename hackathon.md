@@ -1,4 +1,10 @@
 # hackathon.md — ShipLog build log
+## Current status (2026-12-19)
+- SUBMITTED Week 1 on 2026-12-19 06:06 CST via buildbreak.sh/submit; status: in review, editable until 2026-12-21 16:00 CST.
+- Live: https://hidden-viper-994.convex.site/ (/health 200 {ok:true,app:ShipLog}, re-verified 2026-12-19).
+- Repo: https://github.com/ZhangHaozhi001/shiplog-build-break (public).
+- Known shortfalls, stated honestly: Sentry DSN pending injection (SDK wired, no fake DSN); temporary Convex project must be claimed before 2026-12-21 16:01 CST or the deployment expires 2026-12-23 16:50 CST during judging.
+- Chronological build log below (earlier "next:" lines are history, superseded by this summary).
 - 2026-12-18: Registered interest, chose ShipLog from 20 candidates.
 - Stack: Convex (realtime ships table) + Sentry (error capture partner).
 - Built static UI + Convex schema/mutations; local fallback works offline.
@@ -14,3 +20,4 @@
 - 2026-12-19 00:09 CST: DEPLOYED LIVE via guardian retry (egress window): convex deploy succeeded, health/root both 200 verified twice. Public GitHub repo created, code push pending egress (git push + API push both proxy-killed); guardian retained until push verified. Remaining: Sentry DSN injection, logged-in submit form, claim before expiry.
 
 - 2026-12-19 01:5x CST: GitHub push SUCCEEDED (master), remote head verified via api.github.com = local 4e201ca; live health re-verified 200 {ok:true,app:ShipLog} curl+external. Guardian build-break-convex-deploy-retry removed. Remaining: Sentry DSN, logged-in submit form, claim by 2026-12-21 16:01 CST, deployment expires 2026-12-23 16:50 CST.
+- 2026-12-19 06:06 CST: SUBMITTED Week1 via buildbreak.sh/submit (Google login 022888@gmail.com, no SMS block on submit site; Convex account phone verification still separate). Status: in review, "Saved. It shows in the gallery after review." Fields: ShipLog / live URL / GitHub repo / Convex+Sentry checked / X 0xMogul. Editable until 2026-12-21 00:00 PT (16:00 CST). Remaining: claim temp project before 2026-12-21 16:01 CST (deployment expires 2026-12-23 16:50 CST unclaimed), Sentry DSN injection optional improvement.

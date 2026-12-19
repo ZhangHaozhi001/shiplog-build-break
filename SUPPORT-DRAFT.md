@@ -1,5 +1,30 @@
 # Convex 手机验证支持邮件草稿（未发送）
 
+## 2026-12-19 更新版（Week 1 已提交后，优先用这版）
+
+状态：ShipLog 已于 2026-12-19 06:06 CST 经 buildbreak.sh/submit 提交成功（Google 登录 022888@gmail.com，状态 in review），live URL https://hidden-viper-994.convex.site/ 为临时 agent 项目，未认领将于 2026-12-23 16:50 CST 过期；claim token 2026-12-21 16:01 CST 过期。旧版草稿里“能否先提交”已过时，不要原样发。
+
+Subject: Submitted Build Break Week 1 app on temporary project — need help claiming it before Dec 21 (phone verification SMS never arrives for +86)
+
+Hello Convex Support,
+
+I have submitted my Build Break Week 1 app ShipLog (live: https://hidden-viper-994.convex.site/, repo: https://github.com/ZhangHaozhi001/shiplog-build-break) via buildbreak.sh/submit using Google sign-in (022888@gmail.com). The app runs on a temporary agent project, which I understand expires on Dec 23 unless claimed, and the claim window closes Dec 21.
+
+I cannot claim it because creating a Convex account requires phone verification at auth.convex.dev, and the SMS code never arrives on my China (+86) numbers despite multiple attempts and resends. The page offers no voice-call or alternative option.
+
+Could you please either manually verify/activate my account (022888@gmail.com), advise an alternative verification method for +86 numbers, or help claim/extend this temporary project so the submitted live URL stays up during judging?
+
+Thank you,
+Zhang Haozhi
+022888@gmail.com
+GitHub: ZhangHaozhi001
+
+中文对照：主题：Build Break 第一周作品已用临时项目提交——请帮忙在 12 月 21 日前认领（+86 收不到手机验证短信）。正文：我已用 Google 登录（022888@gmail.com）经 buildbreak.sh/submit 提交 ShipLog（线上地址与代码仓同上），作品跑在临时 agent 项目上，未认领 12 月 23 日过期、认领窗口 12 月 21 日关闭。因注册 Convex 账号须在 auth.convex.dev 手机验证、+86 多次尝试重发都收不到短信且无语音/其他方式，无法认领。请人工开通账号、告知 +86 其他验证方式，或帮忙认领/延长临时项目，保证评审期线上地址不挂。落款同上。
+
+---
+
+## 旧版（提交前草稿，已过时存档）
+
 收件人：support@convex.dev
 备选渠道：Convex Discord #hackathon（convex.dev/community）；Build Break 问题 ping @waynesutton（X）
 
